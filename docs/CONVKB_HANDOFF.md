@@ -1,5 +1,12 @@
 # ConvKB evaluator handoff
 
+The supplied historical ZIP is now downloadable from the
+[verified checkpoint host](ARTIFACTS.md), with exact filenames and hash checks.
+
+For new training, resume, verification and export commands, see the
+[ConvKB training guide](CONVKB.md). Frozen-checkpoint evaluation does not
+require retraining.
+
 The corrected 20261111_025759 package mixes h/r/t at each coordinate: input
 `[B,1,3,D]`, kernel `(3,1)`, output `[B,F,1,D]`, ReLU and `F*D` readout.
 The architecture identifier is `convkb_hrt_v1`. The adapter detects the

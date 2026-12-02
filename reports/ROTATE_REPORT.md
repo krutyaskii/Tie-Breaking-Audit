@@ -19,6 +19,11 @@ the opposite endpoint. We also measure target-tie frequency, tie-group sizes,
 and Hits@1/3/10, following the team proposal and the protocol of
 [Sun et al. (2020)](https://aclanthology.org/2020.acl-main.489/).
 
+Documentation status updated on 2 December 2026: the status table and links
+below reflect the subsequent shared audit. Historical validation measurements,
+training metadata and literature reference values are unchanged. The final team
+submission is a separate [six-page PDF](../report/final_report.pdf).
+
 ## Current experiment status
 
 | Component | Evidence and status |
@@ -28,9 +33,9 @@ and Hits@1/3/10, following the team proposal and the protocol of
 | Checkpoint selection | Complete, best full-validation MRR at update 30,000 |
 | Scoring adapter verification | Passed on the exported checkpoint |
 | Portable RotatE handoff | Complete, supplied archive verified locally |
-| RotatE final test audit | Pending, handoff records zero test queries scored |
-| ConvKB integration and test audit | Owned by the other model contributor and evaluator, status unverified here |
-| Final two-model comparison | Pending shared test results |
+| RotatE final test audit | Complete in the subsequent shared audit: 40,932 test queries; the original training handoff records zero |
+| ConvKB integration and test audit | Complete for the corrected 11 November checkpoint; see the shared evaluation report |
+| Final two-model comparison | Complete checkpoint-specific comparison in [EVALUATION_REPORT.md](EVALUATION_REPORT.md) |
 
 The completed RotatE run is identified as `rotate_colab_budget`, with training
 seed 42. It is a documented compute-limited configuration. The experimental
@@ -182,8 +187,9 @@ TOP, an absolute gap of 0.164. These are literature reference values on
 FB15k-237 test data.
 
 Our validation observation is qualitatively consistent with RotatE's low
-sensitivity in that table. A numerical test comparison awaits the shared
-evaluator. The current validation MRR cannot fill a test-result row.
+sensitivity in that table. The subsequent numerical test comparison is in
+[EVALUATION_REPORT.md](EVALUATION_REPORT.md). Historical validation MRR here
+cannot fill a test-result row.
 
 The completed configuration differs from the provided paper preset in
 embedding dimension, margin, effective batch size, negative sample count,
@@ -192,7 +198,8 @@ whereas the provided larger preset uses 1,000 dimensions and 150,000 updates.
 The weights are newly trained. Absolute reproduction of the paper's MRR has
 not been established.
 
-There is one training seed. The five planned evaluation seeds measure
+There is one training seed. The five evaluation seeds, subsequently run in
+the shared audit, measure
 tie-breaking variability at fixed weights and cannot estimate training
 variability. Exact float32 ties can also depend on device and numerical
 environment. Each model must be scored once on a recorded device and those
@@ -214,7 +221,7 @@ difference from native single-triple scoring was 1.9073486328125e-6 for head
 prediction and zero for tail prediction. That numerical check uses a
 tolerance. The tie definition uses exact adapter-score equality.
 
-The implementation also has seven unit checks covering manually verifiable
+At handoff preparation, seven unit checks covered manually verifiable
 scores, candidate-ID alignment, the microbatch update against upstream,
 training-negative exclusions, sampler/random-state resumption, filtering
 and expected reciprocal rank, and checkpoint/mapping compatibility. These
@@ -229,20 +236,20 @@ See the [handoff guide](../docs/ROTATE_HANDOFF.md) for loading instructions.
 The small [run evidence record](rotate_colab_budget_run.json) preserves
 the inspected metadata and full validation learning curve.
 
-## Remaining work and acceptance criteria
+## Handoff acceptance and subsequent completion
 
-| Owner | Remaining work | Done when |
-| --- | --- | --- |
-| Data and RotatE owner | Supply the frozen archive and documentation | Evaluator can verify hashes, reconstruct data, and load scores with matching IDs |
-| ConvKB owner | Supply a verified checkpoint and adapter | Scores follow the shared entity order and documented direction, and checkpoint selection is recorded |
-| Shared evaluator | Audit both checkpoints on the complete test split | Each model has 40,932 queries, three policies, MRR and Hits@1/3/10, target-tie frequency, and tie-size distributions |
-| Shared evaluator | Run five random evaluation seeds | Seeds, per-seed results, means, and sample standard deviations are saved alongside the analytic expectation |
-| Shared evaluator | Deliver reproducible outputs | Per-query counts, data/model hashes, device, pinned environment, and a working evaluation command accompany the main table |
-| Team | Finish the project comparison | Test gaps are compared with Table 2, discrepancies are explained, and the final report includes both models |
+| Component | Completion evidence |
+| --- | --- |
+| Frozen RotatE and corrected ConvKB handoffs | [Hosted ZIPs and verified hashes](../docs/ARTIFACTS.md) |
+| Complete two-model test audit | [40,932 queries per model and all policies](final_audit/main_table.md) |
+| Five random evaluation seeds | Per-model `random_seeds.csv` under [final_audit/](final_audit/) |
+| Reproducible outputs | Saved per-query counts, environment, model/data hashes and [independent validation](final_audit/validation_report.json) |
+| Table 2 comparison | [Evaluation report](EVALUATION_REPORT.md) and [final team PDF](../report/final_report.pdf) |
 
 The detailed [evaluation protocol](../docs/EVALUATION.md) specifies the
 ranking formulas, seed plan, hand-verifiable examples, and output contract.
-The shared evaluator's final one-command entry point remains to be provided.
+The one-command entry point is [audit_pipeline.py](../audit_pipeline.py);
+[run instructions](../docs/AUDIT_STATUS.md) cover full scoring and CPU validation.
 
 ## Our contribution and AI use
 
@@ -252,7 +259,7 @@ runner with microbatch accumulation, validation-based model selection, a
 raw-score adapter, correctness checks, a self-contained Colab workflow, and
 a portable handoff with provenance. The scorer and learning objective are
 credited to the public upstream implementation. The shared two-model test
-audit remains a team deliverable.
+audit is complete and documented in [EVALUATION_REPORT.md](EVALUATION_REPORT.md).
 
 OpenAI Codex assisted with code preparation, compatibility work, verification,
 and documentation drafting. The Colab run was executed by the project member.
@@ -265,8 +272,9 @@ This report supplies the completed data/RotatE section and preliminary
 evidence for the midway checkpoint. The
 [course requirements](https://lukmanovr.github.io/dkr/project/index.html)
 specify a final six-page report in NeurIPS style with reproducible code,
-an explicit contribution paragraph, and an AI-use statement. The final team
-report needs the shared test results and formatting step.
+an explicit contribution paragraph, and an AI-use statement. The subsequently supplied [final team report](../report/final_report.pdf)
+contains both models and the shared test results; this technical report preserves
+the earlier data/RotatE contribution.
 
 - Sun et al. (2020), [A Re-evaluation of Knowledge Graph Completion Methods](https://aclanthology.org/2020.acl-main.489/).
 - [Pinned upstream implementation and data](https://github.com/svjan5/kg-reeval/tree/999b75e8a3ffa81973ea33bb22de17511b136bd1).

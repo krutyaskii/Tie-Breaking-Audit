@@ -1,5 +1,8 @@
 # RotatE evaluator handoff
 
+The supplied historical ZIP is now downloadable from the
+[verified checkpoint host](ARTIFACTS.md), with exact filenames and hash checks.
+
 This bundle contains model weights selected using validation only, exact ID
 mappings, raw-score adapter code, configuration, environment versions, training
 logs, a data manifest, and a small validation score example. It contains no
@@ -19,8 +22,9 @@ five evaluation seeds, and output acceptance criteria. These documents
 accompany the original archive separately. The original archive remains
 unchanged.
 
-The current repository includes the protocol and adapter. The shared
-evaluator's one-command test audit is a remaining team deliverable.
+The shared one-command test audit is complete. See the
+[run and resume guide](AUDIT_STATUS.md) and [saved results](../reports/final_audit/).
+Repeating this frozen-checkpoint audit requires no retraining.
 
 Read `handoff.json` first. It states the actual configuration, selected update,
 whether training completed, and whether this is only a smoke example. A

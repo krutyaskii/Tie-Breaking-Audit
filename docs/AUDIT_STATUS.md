@@ -10,13 +10,19 @@ separate from test metrics.
 ## Environment and input packages
 
 Tested: Python 3.13.15, torch 2.11.0+cpu, NumPy 2.3.3, matplotlib 3.10.7,
-psutil 7.2.2. `requirements-evaluation.txt` pins these package versions. The
+psutil 7.2.2. `requirements-evaluation.txt` pins package versions, not the CUDA
+build or driver. The CPU build does not enable CUDA; for GPU evaluation install
+a compatible CUDA-enabled torch 2.11.0 first. See
+[environment setup](../README.md#setup-and-environments). The
 evidence bundle records the actual torch build, platform and numerical backend.
 The completed GPU run used Python 3.13.16, torch 2.11.0+cu130, CUDA 13.0,
 Tesla T4 and the same NumPy/matplotlib/psutil pins. Runtime/build details and
 the original distribution-version lock are preserved with the results.
 
-Obtain the separately shared ZIPs (weights and datasets stay out of Git):
+Download both ZIPs from [the verified Hugging Face host](https://huggingface.co/MariKarrp/tie-breaking-audit-checkpoints)
+using the [download/checksum instructions](ARTIFACTS.md). Save them under the
+ignored `checkpoints/` directory; remove the hosted ConvKB ` (1)` filename suffix
+or quote its original name. Weights and datasets stay out of Git:
 
 | Package | ZIP SHA-256 |
 | --- | --- |
@@ -33,7 +39,7 @@ Run from the repository root, replacing ZIP paths:
 
 ```sh
 python -m pip install -r requirements-evaluation.txt
-python audit_pipeline.py --rotate-archive /path/rotate.zip --convkb-archive /path/convkb.zip --out runs/final_audit --device cuda
+python audit_pipeline.py --rotate-archive "checkpoints/rotate_colab_budget_handoff_20261102_130712.zip" --convkb-archive "checkpoints/convkb_colab_budget_handoff_20261111_025759.zip" --out runs/final_audit --device cuda
 ```
 
 The runner verifies archive and internal hashes, checkpoint selection and
@@ -48,8 +54,8 @@ Fixed validation-pilot settings: RotatE batch 8/chunk 2048, ConvKB batch
 the full ConvKB run can take hours. `--smoke-only` stops after validation:
 
 ```sh
-python audit_pipeline.py --rotate-archive /path/rotate.zip --convkb-archive /path/convkb.zip --out runs/validation_check --device cpu --smoke-only
-python audit_pipeline.py --rotate-archive /path/rotate.zip --convkb-archive /path/convkb.zip --out runs/final_audit --device cuda --resume
+python audit_pipeline.py --rotate-archive "checkpoints/rotate_colab_budget_handoff_20261102_130712.zip" --convkb-archive "checkpoints/convkb_colab_budget_handoff_20261111_025759.zip" --out runs/validation_check --device cpu --smoke-only
+python audit_pipeline.py --rotate-archive "checkpoints/rotate_colab_budget_handoff_20261102_130712.zip" --convkb-archive "checkpoints/convkb_colab_budget_handoff_20261111_025759.zip" --out runs/final_audit --device cuda --resume
 ```
 
 Resume rejects changed model/data/source/environment/device/batch/chunk
@@ -70,10 +76,15 @@ python audit_bundle.py runs/final_audit
 The committed full results can be recomputed without checkpoints or GPU:
 
 ```sh
-python audit.py aggregate reports/final_audit/rotate
-python audit.py aggregate reports/final_audit/convkb
-python audit.py table reports/final_audit/rotate reports/final_audit/convkb --out reports/final_audit
+python -c "import shutil; shutil.copytree('reports/final_audit', 'runs/recomputed')"
+python audit.py aggregate runs/recomputed/rotate
+python audit.py aggregate runs/recomputed/convkb
+python audit.py table runs/recomputed/rotate runs/recomputed/convkb --out runs/recomputed
 ```
+
+Aggregation rewrites derived files in its input directory. The copy above
+preserves the frozen evidence; use a fresh destination. For a dataset-free
+independent reconstruction, see [the README](../README.md#reconstruct-saved-results).
 
 An independent validator uses direct reciprocal sums rather than the
 evaluator's harmonic-number implementation. It also checks every retained

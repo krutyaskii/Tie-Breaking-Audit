@@ -112,4 +112,6 @@ attribution; model training was performed separately.
 
 OpenAI Codex assisted with code, tests, documentation and independent validation.
 The team must review and explain the implementation and scientific claims.
-This technical report is not the final six-page submission or presentation.
+This technical report documents the numerical audit. The subsequently supplied
+[final six-page team report](../report/final_report.pdf) is a separate artifact;
+see [its provenance](../report/FINAL_REPORT.md). A presentation is not included.

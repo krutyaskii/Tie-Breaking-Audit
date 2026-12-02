@@ -1,11 +1,12 @@
-# Gosha's handoff to the team
+# Evaluation contribution handoff
 
 Scope: Evaluation Protocol, Results, Reproducibility and discussion material.
 This is an insertable contribution, not the full six-page report or a slide
-deck. The team still needs to agree on the shared Abstract, Introduction,
-Discussion, Conclusion, contribution wording and AI-use statement.
+deck. This handoff was prepared on 25 November 2026. The subsequently supplied
+[final team PDF](../final_report.pdf) and [provenance](../FINAL_REPORT.md) are
+separate artifacts; the original integration source remains available here.
 
-## To Masha: assemble the report
+## Report integration
 
 Copy this directory and include `evaluation_results.tex`. It has no
 `documentclass`, preamble or bibliography command. Required packages are
@@ -41,7 +42,7 @@ Main assets:
 head/tail and seed CSVs are separate to keep the main contribution short.
 Check final float placement and page count after combining all authors' text.
 
-## To Dasha: presentation inputs
+## Presentation inputs
 
 Use the PDF figures for vector slides or the matching PNGs. The tie-frequency
 figure labels exact count/total and percentages, with a linear percentage
@@ -55,7 +56,7 @@ not refute the paper or identify a cause for the difference. Seed variability
 is evaluation randomness, not training uncertainty. Full scoring ran earlier
 on T4; this handoff's new CPU checks do not repeat that full GPU experiment.
 
-Suggested speaking text for Gosha's segment only:
+Suggested speaking text for the evaluation segment:
 
 > We evaluated each frozen checkpoint on forty thousand nine hundred and
 > thirty-two head and tail queries. We filtered other known correct answers

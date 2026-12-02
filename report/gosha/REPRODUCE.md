@@ -1,4 +1,4 @@
-# Reproduce Gosha's evaluation contribution
+# Reproduce the evaluation contribution
 
 The report separates two different operations. Reconstructing saved metrics
 does not repeat neural model scoring. The completed full GPU run is preserved
@@ -74,7 +74,9 @@ fresh environments are under `logs/03_report_freeze.txt` and
 `logs/12_evaluation_freeze.txt`. The original full run's actual CUDA build is
 recorded in `reports/final_audit/*/metadata.json`.
 
-Two exact archives must be obtained separately from the model owners:
+Two exact archives are hosted on [Hugging Face](https://huggingface.co/MariKarrp/tie-breaking-audit-checkpoints);
+see [download and checksum instructions](../../docs/ARTIFACTS.md), verified on
+2 December 2026. They remain distributed separately from Git:
 
 | Model / package | Archive SHA-256 |
 | --- | --- |
@@ -83,9 +85,9 @@ Two exact archives must be obtained separately from the model owners:
 
 A filename suffix such as `(1)` does not change archive identity; the hash
 must match. The 8 November ConvKB archive is a legacy architecture and must
-not replace the corrected 11 November package. No public download endpoint
-for the weights has been verified. A Git clone alone therefore does not
-suffice for operation B.
+not replace the corrected 11 November package. The hosted corrected ZIP has
+a ` (1)` suffix; renaming it to the canonical name leaves the verified bytes
+unchanged. A Git clone alone does not suffice for operation B.
 
 Validation-only smoke test (tested on CPU, 8 triples / 16 queries per model):
 
@@ -117,7 +119,8 @@ alternative with the official style's typography and margins. The requested
 two-column preview is two pages including references. The single-column
 reference has two pages of contribution text and a references-only third page;
 it is not a claim about the final combined document's page allocation.
-Masha owns the final six-page document layout.
+The final team document is a separate [six-page PDF](../final_report.pdf);
+these files remain contribution integration previews.
 
 From `report/gosha`, using Tectonic 0.17.0 (tested):
 

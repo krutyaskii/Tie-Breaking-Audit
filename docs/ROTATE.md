@@ -5,7 +5,8 @@
 The supplied Colab-budget handoff completed 30,000 updates on a Tesla T4.
 Update 30,000 achieved the best full-validation expected random MRR of
 0.2863605777207394. This is validation checkpoint selection. The final
-40,932-query test audit remains with the shared evaluator.
+40,932-query test audit is complete; see the [saved results](../reports/final_audit/)
+and [shared audit instructions](AUDIT_STATUS.md).
 
 Read the [experiment report](../reports/ROTATE_REPORT.md) for the verified
 run, environment, learning curve, and limitations. Use the
@@ -86,7 +87,10 @@ checkpoint transfer, and export overhead. No fixed completion time is promised.
 
 ## Local commands
 
-Install the bootstrap dependencies, then run data preparation and tests:
+Install suitable PyTorch first: CUDA-enabled for GPU training, or CPU-only for
+smoke checks. See [environment setup](../README.md#setup-and-environments).
+The historically named bootstrap requirements below support both models;
+they do not select a CUDA build. Then run data preparation and tests:
 
 ```sh
 python -m pip install -r requirements-rotate.txt
@@ -115,7 +119,7 @@ CPU plumbing check only:
 
 ```sh
 python -m rotate.train --config configs/rotate_smoke.json --output runs/rotate_smoke --device cpu
-python -m rotate.verify --checkpoint runs/rotate_smoke/best.pt --report reports/rotate_smoke_adapter_checks.json
+python -m rotate.verify --checkpoint runs/rotate_smoke/best.pt --device cpu --report runs/rotate_smoke/adapter_checks.json
 ```
 
 Never report smoke scores as the project's experiment.
@@ -147,7 +151,10 @@ After training completes:
 python -m rotate.export --run runs/rotate_colab_budget --output artifacts/rotate_handoff --device cpu
 ```
 
-The command verifies the adapter and creates a ZIP plus a `.zip.sha256` file.
+The command verifies the adapter and creates `artifacts/rotate_handoff/`,
+`artifacts/rotate_handoff.zip` and `artifacts/rotate_handoff.zip.sha256`.
+Use a fresh export path. These are new training outputs, not substitutes for
+the historical hash-pinned archives used by `audit_pipeline.py`.
 Share those two artifacts with the evaluator. See
 [the handoff contract](ROTATE_HANDOFF.md) for the interface and checks.
 

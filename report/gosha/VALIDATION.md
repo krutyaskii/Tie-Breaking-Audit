@@ -1,5 +1,10 @@
 # Actual validation record — 25 November 2026
 
+Current download information (verified 2 December 2026) is in
+[ARTIFACTS.md](../../docs/ARTIFACTS.md). The dated observations and logs below,
+including the unverified-public-host statement, describe the 25 November session
+and are preserved as historical evidence.
+
 ## Source and scope
 
 A new GitHub clone was created at numerical/evidence base revision
