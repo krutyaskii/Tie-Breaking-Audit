@@ -2,7 +2,7 @@
 
 [final_report.pdf](final_report.pdf) is the supplied six-page team report,
 *The Tie Breaking Audit*, by Maria Karpova, Georgij Pyanov and Daria Potapova.
-It is distinct from the evaluation contribution previews under `gosha/` and
+It is distinct from the evaluation contribution previews under `evaluation/` and
 from the technical Markdown reports under `reports/`.
 
 The supplied file was named

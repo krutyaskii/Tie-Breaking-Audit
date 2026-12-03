@@ -1,0 +1,391 @@
+[
+  {
+    "stage": "report_environment",
+    "command": [
+      "python",
+      "-c",
+      "import importlib.util,importlib.metadata as m,json,sys; assert importlib.util.find_spec('torch') is None; print(json.dumps({'python':sys.version,'packages':{x:m.version(x) for x in ['numpy','matplotlib','PyMuPDF']},'torch_installed':False},indent=2))"
+    ],
+    "exit_code": 0,
+    "seconds": 0.227
+  },
+  {
+    "stage": "generate_clean",
+    "command": [
+      "python",
+      "report/evaluation/generate.py",
+      "--out",
+      "runs/evaluation_materials"
+    ],
+    "exit_code": 0,
+    "seconds": 2.337
+  },
+  {
+    "stage": "check_generated",
+    "command": [
+      "python",
+      "report/evaluation/check_artifacts.py",
+      "--generated",
+      "runs/evaluation_materials"
+    ],
+    "exit_code": 0,
+    "seconds": 0.228
+  },
+  {
+    "stage": "aggregate_rotate",
+    "command": [
+      "python",
+      "audit.py",
+      "aggregate",
+      "runs/recomputed/rotate"
+    ],
+    "exit_code": 0,
+    "seconds": 1.113
+  },
+  {
+    "stage": "aggregate_convkb",
+    "command": [
+      "python",
+      "audit.py",
+      "aggregate",
+      "runs/recomputed/convkb"
+    ],
+    "exit_code": 0,
+    "seconds": 1.143
+  },
+  {
+    "stage": "joint_table",
+    "command": [
+      "python",
+      "audit.py",
+      "table",
+      "runs/recomputed/rotate",
+      "runs/recomputed/convkb",
+      "--out",
+      "runs/recomputed"
+    ],
+    "exit_code": 0,
+    "seconds": 1.265
+  },
+  {
+    "stage": "prepare_data_fresh_download",
+    "command": [
+      "python",
+      "prepare_data.py"
+    ],
+    "exit_code": 0,
+    "seconds": 3.758
+  },
+  {
+    "stage": "benchmark_aware_validation",
+    "command": [
+      "python",
+      "tools/validate_evaluation_bundle.py",
+      "<original-result-bundle>",
+      "--out",
+      "runs/independent_check"
+    ],
+    "exit_code": 0,
+    "seconds": 2.267
+  },
+  {
+    "stage": "evaluation_environment",
+    "command": [
+      "python",
+      "-c",
+      "import torch,importlib.metadata as m,json,sys; print(json.dumps({'python':sys.version,'packages':{x:m.version(x) for x in ['numpy','torch','matplotlib','psutil']},'cuda':torch.cuda.is_available()},indent=2))"
+    ],
+    "exit_code": 0,
+    "seconds": 6.427
+  },
+  {
+    "stage": "frozen_pipeline",
+    "command": [
+      "python",
+      "audit_pipeline.py",
+      "--rotate-archive",
+      "checkpoints/rotate_colab_budget_handoff_20261102_130712.zip",
+      "--convkb-archive",
+      "checkpoints/convkb_colab_budget_handoff_20261111_025759.zip",
+      "--out",
+      "runs/checkpoint_smoke",
+      "--device",
+      "cpu",
+      "--threads",
+      "4",
+      "--smoke-only"
+    ],
+    "exit_code": 0,
+    "seconds": 63.911
+  },
+  {
+    "stage": "rotate_train_full",
+    "command": [
+      "python",
+      "-m",
+      "rotate.train",
+      "--config",
+      "configs/rotate_smoke.json",
+      "--device",
+      "cpu",
+      "--output",
+      "runs/rotate_smoke"
+    ],
+    "exit_code": 0,
+    "seconds": 10.732
+  },
+  {
+    "stage": "rotate_train_partial",
+    "command": [
+      "python",
+      "-m",
+      "rotate.train",
+      "--config",
+      "configs/rotate_smoke.json",
+      "--device",
+      "cpu",
+      "--output",
+      "runs/rotate_resume_smoke",
+      "--stop-after",
+      "2"
+    ],
+    "exit_code": 0,
+    "seconds": 11.644
+  },
+  {
+    "stage": "rotate_train_resume",
+    "command": [
+      "python",
+      "-m",
+      "rotate.train",
+      "--config",
+      "configs/rotate_smoke.json",
+      "--device",
+      "cpu",
+      "--output",
+      "runs/rotate_resume_smoke",
+      "--resume"
+    ],
+    "exit_code": 0,
+    "seconds": 10.854
+  },
+  {
+    "stage": "rotate_resume_equivalence",
+    "command": [
+      "python",
+      "-c",
+      "import torch,json; from pathlib import Path; a=torch.load(Path('runs/rotate_smoke')/'latest.pt',weights_only=True); b=torch.load(Path('runs/rotate_resume_smoke')/'latest.pt',weights_only=True); assert a['step']==b['step']; assert all(torch.equal(v,b['model_state_dict'][k]) for k,v in a['model_state_dict'].items()); print(json.dumps({'step':a['step'],'model_tensors_bitwise_equal':True}))"
+    ],
+    "exit_code": 0,
+    "seconds": 2.971
+  },
+  {
+    "stage": "rotate_verify",
+    "command": [
+      "python",
+      "-m",
+      "rotate.verify",
+      "--checkpoint",
+      "runs/rotate_smoke/best.pt",
+      "--device",
+      "cpu",
+      "--report",
+      "runs/rotate_smoke/adapter_checks.json"
+    ],
+    "exit_code": 0,
+    "seconds": 4.076
+  },
+  {
+    "stage": "rotate_export",
+    "command": [
+      "python",
+      "-m",
+      "rotate.export",
+      "--run",
+      "runs/rotate_smoke",
+      "--output",
+      "artifacts/rotate_smoke_handoff",
+      "--device",
+      "cpu",
+      "--allow-smoke"
+    ],
+    "exit_code": 0,
+    "seconds": 4.643
+  },
+  {
+    "stage": "convkb_train_full",
+    "command": [
+      "python",
+      "-m",
+      "convkb.train",
+      "--config",
+      "configs/convkb_smoke.json",
+      "--device",
+      "cpu",
+      "--output",
+      "runs/convkb_smoke"
+    ],
+    "exit_code": 0,
+    "seconds": 6.187
+  },
+  {
+    "stage": "convkb_train_partial",
+    "command": [
+      "python",
+      "-m",
+      "convkb.train",
+      "--config",
+      "configs/convkb_smoke.json",
+      "--device",
+      "cpu",
+      "--output",
+      "runs/convkb_resume_smoke",
+      "--stop-after",
+      "4"
+    ],
+    "exit_code": 0,
+    "seconds": 6.262
+  },
+  {
+    "stage": "convkb_train_resume",
+    "command": [
+      "python",
+      "-m",
+      "convkb.train",
+      "--config",
+      "configs/convkb_smoke.json",
+      "--device",
+      "cpu",
+      "--output",
+      "runs/convkb_resume_smoke",
+      "--resume"
+    ],
+    "exit_code": 0,
+    "seconds": 6.092
+  },
+  {
+    "stage": "convkb_resume_equivalence",
+    "command": [
+      "python",
+      "-c",
+      "import torch,json; from pathlib import Path; a=torch.load(Path('runs/convkb_smoke')/'latest.pt',weights_only=True); b=torch.load(Path('runs/convkb_resume_smoke')/'latest.pt',weights_only=True); assert a['step']==b['step']; assert all(torch.equal(v,b['model_state_dict'][k]) for k,v in a['model_state_dict'].items()); print(json.dumps({'step':a['step'],'model_tensors_bitwise_equal':True}))"
+    ],
+    "exit_code": 0,
+    "seconds": 3.073
+  },
+  {
+    "stage": "convkb_verify",
+    "command": [
+      "python",
+      "-m",
+      "convkb.verify",
+      "--checkpoint",
+      "runs/convkb_smoke/best.pt",
+      "--device",
+      "cpu",
+      "--out",
+      "runs/convkb_smoke/adapter_checks.json"
+    ],
+    "exit_code": 0,
+    "seconds": 3.969
+  },
+  {
+    "stage": "convkb_export",
+    "command": [
+      "python",
+      "-m",
+      "convkb.export",
+      "--run",
+      "runs/convkb_smoke",
+      "--output",
+      "artifacts/convkb_smoke_handoff",
+      "--device",
+      "cpu",
+      "--allow-smoke"
+    ],
+    "exit_code": 0,
+    "seconds": 4.893
+  },
+  {
+    "stage": "rebuild_preview.tex",
+    "command": [
+      "tectonic",
+      "--keep-logs",
+      "--keep-intermediates",
+      "--outdir",
+      "runs\\preview_build",
+      "report/evaluation/preview.tex"
+    ],
+    "exit_code": 0,
+    "seconds": 1.732
+  },
+  {
+    "stage": "rebuild_preview_neurips.tex",
+    "command": [
+      "tectonic",
+      "--keep-logs",
+      "--keep-intermediates",
+      "--outdir",
+      "runs\\preview_build",
+      "report/evaluation/preview_neurips.tex"
+    ],
+    "exit_code": 0,
+    "seconds": 1.822
+  },
+  {
+    "stage": "inspect_rebuilt_previews",
+    "command": [
+      "python",
+      "-c",
+      "from pathlib import Path; import runpy,json; m=runpy.run_path('report/evaluation/render_preview.py'); out=Path('artifacts/rebuilt_pdf_qa'); out.mkdir(parents=True,exist_ok=True); print(json.dumps([m['inspect'](Path('runs/preview_build')/name,out) for name in ['preview.pdf','preview_neurips.pdf']],indent=2))"
+    ],
+    "exit_code": 0,
+    "seconds": 0.699
+  },
+  {
+    "stage": "report_pip_check",
+    "command": [
+      "python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exit_code": 0,
+    "seconds": 1.187
+  },
+  {
+    "stage": "report_freeze",
+    "command": [
+      "python",
+      "-m",
+      "pip",
+      "freeze",
+      "--all"
+    ],
+    "exit_code": 0,
+    "seconds": 0.649
+  },
+  {
+    "stage": "evaluation_pip_check",
+    "command": [
+      "python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exit_code": 0,
+    "seconds": 1.093
+  },
+  {
+    "stage": "evaluation_freeze",
+    "command": [
+      "python",
+      "-m",
+      "pip",
+      "freeze",
+      "--all"
+    ],
+    "exit_code": 0,
+    "seconds": 0.687
+  }
+]

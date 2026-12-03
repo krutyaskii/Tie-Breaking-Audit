@@ -63,8 +63,8 @@ This creates a checkout and isolated environment. Activate it with
 environments for reconstruction and model work.
 
 ```sh
-python -m pip install -r report/gosha/requirements-report.txt
-python report/gosha/generate.py --out runs/saved_results
+python -m pip install -r report/evaluation/requirements-report.txt
+python report/evaluation/generate.py --out runs/saved_results
 ```
 
 These install NumPy/matplotlib and create checked tables/figures under
@@ -75,7 +75,7 @@ These install NumPy/matplotlib and create checked tables/figures under
 
 | Operation | Dependencies / hardware | External inputs |
 | --- | --- | --- |
-| Reconstruct saved results | `report/gosha/requirements-report.txt`; CPU, no PyTorch | None beyond checkout |
+| Reconstruct saved results | `report/evaluation/requirements-report.txt`; CPU, no PyTorch | None beyond checkout |
 | Evaluate frozen models | `requirements-evaluation.txt`; CUDA recommended for full test, CPU for smoke | Both exact ZIPs below and prepared data |
 | Train either model | `requirements-rotate.txt` (shared by both); CUDA for budget runs, CPU for smoke | Prepared data; no pretrained weights |
 
@@ -108,15 +108,15 @@ versions differ from evaluation. Colab training retains its installed CUDA torch
 No dataset download, checkpoint, PyTorch or GPU is needed:
 
 ```sh
-python -m pip install -r report/gosha/requirements-report.txt
-python report/gosha/generate.py --out runs/saved_results
+python -m pip install -r report/evaluation/requirements-report.txt
+python report/evaluation/generate.py --out runs/saved_results
 ```
 
 These install NumPy/matplotlib, then independently check committed per-query
 evidence and create CSV/LaTeX tables, PDF/PNG figures, `numbers.tex`, input hashes
 and `source_validation.json` in `runs/saved_results`. They do not rescore models
 or overwrite frozen evidence. For `audit.py aggregate`, work on a **copy**:
-see [reconstruction instructions](report/gosha/REPRODUCE.md).
+see [reconstruction instructions](report/evaluation/REPRODUCE.md).
 
 
 ## Prepare shared data
@@ -347,7 +347,7 @@ fresh export path. See [ConvKB training guide](docs/CONVKB.md) and
 | [reports/final_audit/](reports/final_audit/) | Frozen B/T counts, environment, tables, figures and validation evidence |
 | [reports/](reports/) | Data manifest and technical experiment reports |
 | [report/final_report.pdf](report/final_report.pdf), [report/FINAL_REPORT.md](report/FINAL_REPORT.md) | Team submission PDF and its provenance |
-| [report/gosha/](report/gosha/) | Evaluation contribution source, previews and saved-result generator; path retained for compatibility |
+| [report/evaluation/](report/evaluation/) | Evaluation contribution source, previews and saved-result generator |
 | [docs/](docs/) | Setup, model training, handoff, evaluation, artifacts and documentation checks |
 | [vendor/kg_reeval/](vendor/kg_reeval/) | Pinned upstream RotatE code, provenance and license |
 | `checkpoints/`, `raw/`, `data/`, `runs/`, `artifacts/` | Ignored local downloads and generated outputs |
@@ -357,6 +357,8 @@ fresh export path. See [ConvKB training guide](docs/CONVKB.md) and
 - [Data guide](docs/DATA.md): provenance, checksums, IDs and manual setup.
 - [Checkpoint downloads](docs/ARTIFACTS.md): exact hosted files, automatic SHA-256
   verification and selected-model hashes.
+- [Reproducibility audit](docs/REPRODUCIBILITY.md): fresh environments, end-to-end
+  CPU checks, training resume, artifact integrity and PDF builds.
 - [Documentation checks](docs/DOCUMENTATION_CHECKS.md): external-link status,
   notebook source comparison and checks actually performed on 2 December 2026.
 - [RotatE guide](docs/ROTATE.md) and [ConvKB guide](docs/CONVKB.md): presets,
@@ -365,11 +367,11 @@ fresh export path. See [ConvKB training guide](docs/CONVKB.md) and
 - [Evaluation protocol](docs/EVALUATION.md) and [audit operations](docs/AUDIT_STATUS.md):
   filtering, ties, five evaluation seeds and independent validation. Evaluation
   seeds describe randomness at fixed weights, not independent training runs.
-- [Evaluation contribution](report/gosha/HANDOFF.md): insertable English LaTeX,
-  [two-column preview](report/gosha/preview.pdf),
-  [single-column preview](report/gosha/preview_neurips.pdf), tables and figures.
-  See [reproduction](report/gosha/REPRODUCE.md) and
-  [historical validation record](report/gosha/VALIDATION.md). These previews are
+- [Evaluation contribution](report/evaluation/HANDOFF.md): insertable English LaTeX,
+  [two-column preview](report/evaluation/preview.pdf),
+  [single-column preview](report/evaluation/preview_neurips.pdf), tables and figures.
+  See [reproduction](report/evaluation/REPRODUCE.md) and
+  [historical validation record](report/evaluation/VALIDATION.md). These previews are
   individual contribution layouts; the [final team report](report/final_report.pdf)
   is a separate six-page PDF. A final presentation is not included in this checkout.
 
@@ -395,8 +397,7 @@ adaptation attributed in [its scorer](convkb/model.py) to
 this does not establish identical TensorFlow training. The repository has no
 top-level project-wide license; the vendored license does not grant a blanket
 license to every project artifact. Team authorship and AI use are stated in the
-[final report](report/final_report.pdf). Source paths and existing LaTeX labels
-are retained for compatibility.
+[final report](report/final_report.pdf). Evaluation source paths and LaTeX identifiers use neutral names.
 
 ## References
 

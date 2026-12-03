@@ -1,0 +1,46 @@
+{
+  "checked_date": "2026-12-03",
+  "source_base_commit": "9c1a96d6626284898acdc42792e8cb2cf8a18741",
+  "new_full_GPU_scoring": false,
+  "new_budget_training": false,
+  "saved_results_without_data_weights_torch": "passed",
+  "original_bundle_and_benchmark_validation": "passed",
+  "frozen_validation_queries_per_model": 16,
+  "rotate_training_resume_export": {
+    "passed": true,
+    "steps": 4,
+    "latest_model_tensors_bitwise_equal": true
+  },
+  "convkb_training_resume_export": {
+    "passed": true,
+    "steps": 8,
+    "latest_model_tensors_bitwise_equal": true
+  },
+  "clean_preview_builds": "passed",
+  "frozen_artifacts_unchanged": 32,
+  "clean_checkout_after_checks": true,
+  "resume_state_equivalence": {
+    "rotate": {
+      "step": 4,
+      "equal": {
+        "model_state_dict": true,
+        "optimizer_state_dict": true,
+        "batches": true,
+        "rng": true,
+        "best_metrics": true
+      }
+    },
+    "convkb": {
+      "step": 8,
+      "equal": {
+        "model_state_dict": true,
+        "optimizer_state_dict": true,
+        "batches": true,
+        "rng": true,
+        "best_metrics": true
+      }
+    }
+  },
+  "unit_tests": 24,
+  "new_report_and_evaluation_environments": true
+}

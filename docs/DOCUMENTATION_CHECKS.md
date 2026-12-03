@@ -1,5 +1,10 @@
 # Documentation verification — 2 December 2026
 
+This is the historical 2 December verification record. Runnable paths below use
+the current neutral directory. The subsequent migration and fresh-environment
+checks are recorded in [REPRODUCIBILITY.md](REPRODUCIBILITY.md). Original machine
+logs remain unchanged in the pre-migration Git revision `9c1a96d`.
+
 ## Scope and source
 
 The GitHub connector resolved remote `main` to
@@ -28,7 +33,7 @@ hosted with a ` (1)` suffix; canonical local filenames are documented explicitly
   definitions (57 documented command lines, eight CLI help invocations). In
   particular, RotatE verification uses `--report`, ConvKB uses `--out`.
 - Data preparation reused the cached pinned archive and verified the data manifest.
-- `report/gosha/generate.py --out runs/documentation_saved_results` succeeded in
+- `report/evaluation/generate.py --out runs/documentation_saved_results` succeeded in
   the existing isolated report environment without PyTorch. It rechecked all
   32 frozen artifacts and independently reconstructed results and figures.
 - The standard-library snippet in `ARTIFACTS.md` was executed using the freshly
