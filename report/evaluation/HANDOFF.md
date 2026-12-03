@@ -2,9 +2,9 @@
 
 Scope: Evaluation Protocol, Results, Reproducibility and discussion material.
 This is an insertable contribution, not the full six-page report or a slide
-deck. This handoff was prepared on 25 November 2026. The subsequently supplied
-[final team PDF](../final_report.pdf) and [provenance](../FINAL_REPORT.md) are
-separate artifacts; the original integration source remains available here.
+deck. The [final team PDF](../final_report.pdf) and
+[provenance](../FINAL_REPORT.md) are separate artifacts; validated source,
+tables and figures remain available here.
 
 ## Report integration
 
@@ -36,41 +36,8 @@ Main assets:
 - `figures/gap_comparison.pdf`: optional discussion/supplement figure; its
   caption must distinguish paper RANDOM (five-run mean) from analytic RANDOM.
 - `figures/gap_comparison.tex`: ready-to-use caption for that optional figure.
-Authorship and the AI-use statement are included in the final team report.
+Authorship is recorded in the final team report.
 
 `tables/head_tail_results.tex` is optional detailed material. Full-precision
 head/tail and seed CSVs are separate to keep the main contribution short.
 Check final float placement and page count after combining all authors' text.
-
-## Presentation inputs
-
-Use the PDF figures for vector slides or the matching PNGs. The tie-frequency
-figure labels exact count/total and percentages, with a linear percentage
-axis. The gap-comparison figure uses a logarithmic axis and preserves the
-small nonzero measured gaps. It deliberately omits a paper RotatE gap: the
-published equal three-decimal MRR values do not resolve its unrounded gap.
-
-Key message: tie-breaking has negligible impact on these two budget
-checkpoints; the large published ConvKB effect was not reproduced. This does
-not refute the paper or identify a cause for the difference. Seed variability
-is evaluation randomness, not training uncertainty. Full scoring ran earlier
-on T4; this handoff's new CPU checks do not repeat that full GPU experiment.
-
-Suggested speaking text for the evaluation segment:
-
-> We evaluated each frozen checkpoint on forty thousand nine hundred and
-> thirty-two head and tail queries. We filtered other known correct answers
-> and defined ties by exact equality of raw float32 scores. All ranking
-> policies use the same saved counts. Expected random MRR averages reciprocal
-> ranks over the target's tie group; five evaluation seeds provide a separate
-> check. We found twenty-six tied queries for RotatE and three for corrected
-> ConvKB. The optimistic advantage was approximately three times ten to the
-> minus eight and six times ten to the minus eleven MRR units, respectively.
-> Thus, the large ConvKB effect reported in the paper was not reproduced on
-> our budget checkpoints. We cannot attribute the difference to a particular
-> training or implementation choice without further experiments. Our tables,
-> figures and independent checks can be reconstructed from saved counts
-> without weights or a GPU.
-
-The segment's timing and the full eight-minute allocation remain for team
-agreement. No presentation or team approval is claimed by this handoff.

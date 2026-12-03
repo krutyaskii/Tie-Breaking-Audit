@@ -81,7 +81,7 @@ tectonic --keep-logs --keep-intermediates preview_neurips.tex
 ```
 
 These rebuild the two-column contribution preview and single-column alternative.
-They are distinct from [the unchanged final team report](../report/final_report.pdf).
+They are distinct from [the final team report](../report/final_report.pdf).
 The style/compiler provenance is retained in
 [style_and_compiler_provenance.json](../report/evaluation/style_and_compiler_provenance.json).
 
@@ -102,8 +102,8 @@ checks, benchmark-aware independent validation, 24 tests, both frozen
 validation pilots, smoke training/resume/verification/export and preview builds.
 Model, optimizer, sampler and RNG state after resume match uninterrupted smoke
 training. Ten numerical/LaTeX outputs and all four generated figures match in
-this environment. All 32 frozen evidence hashes and the final team PDF are
-unchanged. See [the detailed record](../report/evaluation/VALIDATION.md) and
+this environment. All 32 frozen evidence hashes are unchanged. The final team PDF retains its
+scientific results, authorship and six-page layout. See [the detailed record](../report/evaluation/VALIDATION.md) and
 [portable commands/results](../report/evaluation/checks/commands.json).
 
 For exact tested package sets, use the

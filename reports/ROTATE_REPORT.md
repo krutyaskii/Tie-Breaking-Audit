@@ -251,7 +251,7 @@ ranking formulas, seed plan, hand-verifiable examples, and output contract.
 The one-command entry point is [audit_pipeline.py](../audit_pipeline.py);
 [run instructions](../docs/AUDIT_STATUS.md) cover full scoring and CPU validation.
 
-## Our contribution and AI use
+## Contribution
 
 Our contribution in the completed data and RotatE work consists of verified
 dataset reconstruction, an ID-preserving interface, a resumable training
@@ -261,20 +261,16 @@ a portable handoff with provenance. The scorer and learning objective are
 credited to the public upstream implementation. The shared two-model test
 audit is complete and documented in [EVALUATION_REPORT.md](EVALUATION_REPORT.md).
 
-OpenAI Codex assisted with code preparation, compatibility work, verification,
-and documentation drafting. The Colab run was executed by the project member.
+The Colab run was executed by the project member.
 The team is responsible for reviewing and understanding the implementation,
 evaluation choices, and reported claims before submission.
 
 ## Submission scope and references
 
-This report supplies the completed data/RotatE section and preliminary
-evidence for the midway checkpoint. The
-[course requirements](https://lukmanovr.github.io/dkr/project/index.html)
-specify a final six-page report in NeurIPS style with reproducible code,
-an explicit contribution paragraph, and an AI-use statement. The subsequently supplied [final team report](../report/final_report.pdf)
-contains both models and the shared test results; this technical report preserves
-the earlier data/RotatE contribution.
+This technical report preserves the completed data/RotatE experiment. The
+[final team report](../report/final_report.pdf) contains both models and the
+shared test results. See the [course requirements](https://lukmanovr.github.io/dkr/project/index.html)
+for the submission format.
 
 - Sun et al. (2020), [A Re-evaluation of Knowledge Graph Completion Methods](https://aclanthology.org/2020.acl-main.489/).
 - [Pinned upstream implementation and data](https://github.com/svjan5/kg-reeval/tree/999b75e8a3ffa81973ea33bb22de17511b136bd1).

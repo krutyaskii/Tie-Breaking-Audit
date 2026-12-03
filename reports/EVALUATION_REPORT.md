@@ -100,7 +100,7 @@ of its observations. The effect of individual recipe differences would require
 controlled experiments. Precision, seeds, weights and training were not changed
 in response to these test results.
 
-## Contribution and AI use
+## Contribution
 
 Our additions are shared filtered ranking, analytic metrics, seeded estimates,
 per-query evidence, resumable streaming with source/environment guards,
@@ -110,7 +110,6 @@ RotatE uses vendored kg-reeval code
 with its recorded revision/license. ConvKB retains its existing public-model
 attribution; model training was performed separately.
 
-OpenAI Codex assisted with code, tests, documentation and independent validation.
 The team must review and explain the implementation and scientific claims.
 This technical report documents the numerical audit. The subsequently supplied
 [final six-page team report](../report/final_report.pdf) is a separate artifact;

@@ -36,7 +36,8 @@ Runtime records: [report](checks/report-environment.json) and
 [evaluation](checks/evaluation-environment.json). A CPU lock does not enable CUDA.
 Tectonic 0.17.0 rebuilt both previews; compiler/style provenance is in
 [style_and_compiler_provenance.json](style_and_compiler_provenance.json).
-The supplied final team PDF remains unchanged.
+The final team PDF retains its scientific results and six-page layout; current
+editorial provenance is recorded in [FINAL_REPORT.md](../FINAL_REPORT.md).
 
 ## Limits and history
 

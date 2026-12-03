@@ -158,7 +158,7 @@ the historical hash-pinned archives used by `audit_pipeline.py`.
 Share those two artifacts with the evaluator. See
 [the handoff contract](ROTATE_HANDOFF.md) for the interface and checks.
 
-If a deliberately shortened run is needed for midway, `--allow-partial`
+For an intentionally shortened intermediate run, `--allow-partial`
 permits exporting it with `training_complete: false`. The output must be
 labelled preliminary. The exporter rejects smoke weights unless `--allow-smoke`
 is explicitly supplied, and rejects an untrained selected checkpoint for a

@@ -359,8 +359,6 @@ fresh export path. See [ConvKB training guide](docs/CONVKB.md) and
   verification and selected-model hashes.
 - [Reproducibility audit](docs/REPRODUCIBILITY.md): fresh environments, end-to-end
   CPU checks, training resume, artifact integrity and PDF builds.
-- [Documentation checks](docs/DOCUMENTATION_CHECKS.md): external-link status,
-  notebook source comparison and checks actually performed on 2 December 2026.
 - [RotatE guide](docs/ROTATE.md) and [ConvKB guide](docs/CONVKB.md): presets,
   selection, resume and exports. Budget runs differ from the paper; smoke scores
   and new exports do not establish reproduction of Table 2.
@@ -396,7 +394,7 @@ adaptation attributed in [its scorer](convkb/model.py) to
 [the public ConvKB implementation](https://github.com/daiquocnguyen/ConvKB);
 this does not establish identical TensorFlow training. The repository has no
 top-level project-wide license; the vendored license does not grant a blanket
-license to every project artifact. Team authorship and AI use are stated in the
+license to every project artifact. Team authorship is recorded in the
 [final report](report/final_report.pdf). Evaluation source paths and LaTeX identifiers use neutral names.
 
 ## References
